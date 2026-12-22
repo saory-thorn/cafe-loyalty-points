@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8F3E9">
+  <meta name="description" content="Freshly roasted coffee, artisan bakes, and simple CaféLoyalty rewards.">
+  <title>CaféLoyalty — Your Coffee, Your Rewards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display:wght@600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/images/logo.png" alt="CaféLoyalty coffee cup badge logo">
+        <span>Café<span>Loyalty</span></span>
+      </a>
+      <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
+        <a class="is-current" href="index.html" aria-current="page">Home</a>
+        <a href="pages/menu.html">Menu</a>
+        <a href="pages/order.html">Order</a>
+        <a href="pages/check-points.html">Check Points</a>
+        <a href="pages/rewards.html">Rewards</a>
+        <a href="pages/about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="cart-link" href="pages/order.html" aria-label="View shopping cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2Zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2ZM7.17 14h9.44c.75 0 1.41-.42 1.75-1.06L22 5H5.21L4.27 3H1v2h2l3.6 7.59-1.35 2.45C4.52 16.37 5.48 18 7 18h12v-2H7l1.1-2Z"/></svg>
+          <span class="cart-count" data-cart-count hidden>0</span>
+        </a>
+        <a class="button button-secondary header-login" href="pages/login.html">Login</a><a class="button button-primary header-signup" href="pages/signup.html">Sign Up</a>
+        
+        <button class="mobile-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span aria-hidden="true">✦</span> 1 Cup = 10 pts · 1 Cake = 10 pts · 1 Bakery = 5 pts</span>
+        <h1>Your Favorite Coffee,<br><em>Just a Click Away.</em></h1>
+        <p>Order freshly roasted espresso, signature drinks, artisan cakes, and warm bakery pastries online. Earn 10 points per cup or cake and 5 points per bakery item.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="pages/menu.html">Order Now <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="pages/menu.html">Explore Menu</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>10 pts</strong><span>Per cup or cake</span></div>
+          <div><strong>5 pts</strong><span>Per bakery item</span></div>
+          <div><strong>200 pts</strong><span>Free coffee reward</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/images/stitch-home/image_1.png" alt="Freshly poured artisan latte with rosetta latte art on a warm oak café table">
+        <div class="hero-reward-card">
+          <span class="reward-mark" aria-hidden="true">✦</span>
+          <div><strong>200 pts = 1 Free Coffee</strong><span>100 pts Bakery · 250 pts Cake</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">Freshly roasted & baked daily</span><h2>Featured Coffee</h2><p>Handcrafted espresso, cold brew, and signature drinks made fresh for your daily ritual.</p></div>
+          <a class="text-link" href="pages/menu.html">View Full Menu <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="product-grid product-grid-featured" id="featured-products"></div>
+      </div>
+    </section>
+
+    <section class="section how-section">
+      <div class="container">
+        <div class="section-heading centered">
+          <span class="eyebrow">Simple, transparent rewards</span>
+          <h2>How CaféLoyalty Works</h2>
+          <p>Every cup brings you closer to a little something on us.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-number">01</span><div class="step-icon" aria-hidden="true">☕</div><h3>Order Your Coffee</h3><p>Browse hot, iced, or specialty drinks, cakes, and bakery items, then place your order online in seconds.</p></article>
+          <article class="step-card"><span class="step-number">02</span><div class="step-icon" aria-hidden="true">＋</div><h3>Earn Points Per Treat</h3><p>Every coffee or cake adds 10 points to your phone number. Bakery items add 5 points each.</p></article>
+          <article class="step-card"><span class="step-number">03</span><div class="step-icon" aria-hidden="true">♡</div><h3>Redeem Free Rewards</h3><p>Choose a free bakery item at 100 pts, a free coffee at 200 pts, or a free cake at 250 pts.</p></article>
+        </div>
+        <div class="loyalty-note"><strong>Loyalty Rule</strong><span>100 pts Bakery · 200 pts Coffee · 250 pts Cake</span><a href="pages/check-points.html">Check your balance <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container membership-panel">
+        <div class="membership-copy"><span class="eyebrow">More reasons to sip with us</span><h2>CaféLoyalty Membership</h2><p>Join for free and start collecting points on every cup, plus birthday treats and faster pickup.</p><a class="button button-light" href="pages/check-points.html">Check Your Points <span aria-hidden="true">→</span></a></div>
+        <div class="membership-perks">
+          <article><span aria-hidden="true">☎</span><div><h3>Phone-Number Lookup</h3><p>No app download. Check your points and cup history anytime.</p></div></article>
+          <article><span aria-hidden="true">♧</span><div><h3>Birthday Free Cup</h3><p>Celebrate your birthday week with a handcrafted coffee on us.</p></div></article>
+          <article><span aria-hidden="true">↗</span><div><h3>Skip-the-Line Ordering</h3><p>Order ahead and make your morning coffee run a little easier.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonials-section">
+      <div class="container">
+        <div class="section-heading centered"><span class="eyebrow">Loved by daily regulars</span><h2>A little love in every cup</h2><p>Hear from coffee lovers who order online and redeem rewards every week.</p></div>
+        <div class="testimonial-grid">
+          <blockquote><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“I order my Caramel Oat Latte while walking to the station and it is always waiting on the pickup shelf. Already redeemed three free coffees this month.”</p><footer><img src="assets/images/stitch-home/image_6.png" alt=""><span><strong>Maya Lin</strong><small>240 pts earned · Member since 2025</small></span></footer></blockquote>
+          <blockquote><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Checking my points with my phone number takes two seconds. The 10-points-per-cup rule is super clear—no confusing math.”</p><footer><img src="assets/images/stitch-home/image_7.png" alt=""><span><strong>Daniel Brooks</strong><small>180 pts earned · Cold Brew regular</small></span></footer></blockquote>
+          <blockquote><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“The Matcha Oat Latte is balanced and never overly sweet, and customizing ice and sugar levels online makes every cup consistent.”</p><footer><img src="assets/images/stitch-home/image_8.png" alt=""><span><strong>Sophia Patel</strong><small>310 pts earned · Matcha enthusiast</small></span></footer></blockquote>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="brand brand-footer" href="index.html"><img src="assets/images/logo.png" alt=""><span>Café<span>Loyalty</span></span></a><h2>Your Coffee, Your Rewards.</h2><p>Modern specialty coffee crafted daily, paired with a simple rewards program that gives back on every cup.</p></div>
+      <div><h3>Explore</h3><ul><li><a href="index.html">Home</a></li><li><a href="pages/menu.html">Coffee Menu</a></li><li><a href="pages/order.html">Order Coffee</a></li><li><a href="pages/check-points.html">Check Points</a></li><li><a href="pages/rewards.html">Rewards</a></li><li><a href="pages/about.html">About Us</a></li></ul></div>
+      <div class="footer-contact"><h3>Visit & Contact</h3><p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.1 7-13A7 7 0 1 0 5 9c0 5.9 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg><span>371 street, Sen Sok, Phnom Penh</span></p><p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.8-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.1 21 3 13.9 3 5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-2.2.9Z"/></svg><a href="tel:+885716357824">(+885) 716-357-824</a></p><p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:loyalty@cafeloyalty.com">loyalty@cafeloyalty.com</a></p><p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Daily 6:30 AM – 7:00 PM</span></p></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 CaféLoyalty. All rights reserved.</span><span><a href="pages/about.html">Privacy Policy</a><a href="pages/about.html">Terms of Service</a></span></div>
+  </footer>
+
+  <script src="js/products.js"></script><script src="js/points.js"></script><script src="js/cart.js"></script><script src="js/api.js"></script><script src="js/main.js"></script><script src="js/home.js"></script>
+</body>
+</html>

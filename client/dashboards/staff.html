@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8F3E9">
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <title>Staff Dashboard — CaféLoyalty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display:wght@600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dashboard-body" data-dashboard-role="staff">
+  <div class="dashboard-frame">
+    <aside class="dashboard-sidebar" id="dashboard-sidebar">
+      <a class="brand dashboard-brand" href="../index.html"><img src="../assets/images/logo.png" alt=""><span>Café<span>Loyalty</span></span></a>
+      <div class="sidebar-caption">DAILY OPERATIONS</div>
+      <nav class="dashboard-nav" id="dashboard-nav" aria-label="Staff dashboard"></nav>
+      <a class="sidebar-public-link" href="../index.html">← Back to storefront</a>
+    </aside>
+    <div class="dashboard-main">
+      <header class="dashboard-topbar">
+        <button class="dashboard-menu-toggle" id="dashboard-menu-toggle" type="button" aria-label="Toggle dashboard menu" aria-expanded="false">☰</button>
+        <div><span class="dashboard-date" id="dashboard-date"></span><h1 id="dashboard-heading">Overview</h1></div>
+        <div class="dashboard-user"><span class="user-avatar" id="dashboard-avatar">J</span><span><strong id="dashboard-user-name">Staff</strong><small>Admin Staff</small></span><button class="button button-outline dashboard-logout" type="button" data-logout>Log out</button></div>
+      </header>
+      <main class="dashboard-content" id="dashboard-content"></main>
+      <footer class="dashboard-footer">CaféLoyalty demo workspace <span>Front-end demo · Data saved in this browser</span></footer>
+    </div>
+  </div>
+  <button class="dashboard-overlay" id="dashboard-overlay" type="button" aria-label="Close dashboard menu"></button>
+  <div class="dashboard-toast" id="dashboard-toast" role="status" aria-live="polite"></div>
+  <script src="../js/products.js"></script>
+  <script src="../js/points.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#F8F3E9">
+  <meta name="description" content="Look up your CaféLoyalty points, coffee purchases, and recent rewards using your phone number.">
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <title>Check Your Points — CaféLoyalty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display:wght@600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="../index.html"><img src="../assets/images/logo.png" alt="CaféLoyalty coffee cup badge logo"><span>Café<span>Loyalty</span></span></a>
+    <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation"><a href="../index.html">Home</a><a href="menu.html">Menu</a><a href="order.html">Order</a><a class="is-current" href="check-points.html" aria-current="page">Check Points</a><a href="rewards.html">Rewards</a><a href="about.html">About</a></nav>
+    <div class="header-actions"><a class="cart-link" href="order.html" aria-label="View shopping cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2Zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2ZM7.17 14h9.44c.75 0 1.41-.42 1.75-1.06L22 5H5.21L4.27 3H1v2h2l3.6 7.59-1.35 2.45C4.52 16.37 5.48 18 7 18h12v-2H7l1.1-2Z"/></svg><span class="cart-count" data-cart-count hidden>0</span></a><a class="button button-secondary header-login" href="login.html">Login</a><a class="button button-primary header-signup" href="signup.html">Sign Up</a><button class="mobile-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button></div>
+  </div></header>
+  <main class="container page-main points-page">
+    <section class="page-intro centered"><span class="eyebrow">Instant loyalty balance</span><h1>Check Your Points</h1><p>Enter your phone number below to view your current loyalty points, total cups purchased, and recent reward activity.</p></section>
+    <section class="lookup-card card-surface">
+      <form id="points-lookup-form">
+        <label class="form-field" for="lookup-phone">Phone Number<input id="lookup-phone" name="phone" type="tel" autocomplete="tel" placeholder="Enter your phone number" pattern="[0-9+() -]{7,20}" required></label>
+        <button class="button button-primary" type="submit"><span aria-hidden="true">⌕</span> Search Points</button>
+      </form>
+      <div class="sample-members"><span>Try sample member:</span><button type="button" data-demo-phone="(503) 555-0148">(503) 555-0148</button><button type="button" data-demo-phone="(503) 555-0182">(503) 555-0182</button></div>
+    </section>
+    <section class="points-results" id="points-results" hidden>
+      <div class="member-card">
+        <div class="member-profile"><img src="../assets/images/stitch-check-points/image_1.png" alt=""><div><span class="eyebrow">Active Member</span><h2 id="member-name">Maya Lin</h2><span id="member-phone">(503) 555-0148</span></div></div>
+        <a class="button button-secondary" href="rewards.html">Redeem Rewards <span aria-hidden="true">→</span></a>
+        <div class="member-stats"><div><span>Total Cups Purchased</span><strong id="member-cups">14 cups</strong></div><div><span>Total Points Earned</span><strong id="member-earned">240 pts</strong></div><div class="member-balance"><span>Current Loyalty Balance</span><strong><b id="member-balance">140</b> <small>pts</small></strong></div></div>
+        <p class="member-status" id="member-status"></p>
+        <div class="progress-label"><span>Next Free Coffee Progress</span><strong id="coffee-progress">140 / 200 pts</strong></div>
+        <div class="progress-track"><span id="coffee-progress-bar"></span></div>
+        <span class="progress-remaining" id="coffee-progress-remaining">60 pts to go</span>
+      </div>
+      <div class="history-card card-surface">
+        <div class="section-heading"><div><h2>Points Transaction History</h2><p>Recent coffee purchases and reward redemptions.</p></div><span class="eyebrow">Last 5 activities</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Date</th><th>Activity</th><th>Cups</th><th>Points</th></tr></thead><tbody id="points-history"></tbody></table></div>
+      </div>
+    </section>
+    <div class="empty-state not-found-card" id="points-not-found" hidden><span aria-hidden="true">?</span><h2>We couldn't find that number</h2><p>Check the phone number and try again. Demo orders create a member profile automatically.</p><a class="button button-secondary" href="menu.html">Explore the Menu</a></div>
+    <section class="section how-points">
+      <div class="section-heading centered"><span class="eyebrow">Clear from the first cup</span><h2>How Points Work</h2><p>Simple rewards with no confusing tiers or expiring points.</p></div>
+      <div class="steps-grid points-rules"><article class="step-card"><div class="step-icon" aria-hidden="true">☕</div><h3>1 Coffee or Cake = 10 Points</h3><p>Every coffee, specialty drink, or cake slice earns 10 points automatically.</p></article><article class="step-card"><div class="step-icon" aria-hidden="true">♧</div><h3>1 Bakery Item = 5 Points</h3><p>Freshly baked croissants, brioche rolls, and danishes earn 5 points each.</p></article><article class="step-card"><div class="step-icon" aria-hidden="true">♡</div><h3>100 / 200 / 250 pts = Free Rewards</h3><p>100 pts = 1 Free Bakery, 200 pts = 1 Free Coffee, and 250 pts = 1 Free Cake.</p></article></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><a class="brand brand-footer" href="../index.html"><img src="../assets/images/logo.png" alt=""><span>Café<span>Loyalty</span></span></a><h2>Your Coffee, Your Rewards.</h2><p>Modern specialty coffee crafted daily, paired with a simple rewards program that gives back on every cup.</p></div><div><h3>Explore</h3><ul><li><a href="../index.html">Home</a></li><li><a href="menu.html">Coffee Menu</a></li><li><a href="order.html">Order Coffee</a></li><li><a href="check-points.html">Check Points</a></li><li><a href="rewards.html">Rewards</a></li><li><a href="about.html">About Us</a></li></ul></div>  <div class="footer-contact"><h3>Visit & Contact</h3><p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.1 7-13A7 7 0 1 0 5 9c0 5.9 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg><span>371 street, Sen Sok, Phnom Penh</span></p><p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.8-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.1 21 3 13.9 3 5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-2.2.9Z"/></svg><a href="tel:+885716357824">(+885) 716-357-824</a></p><p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:loyalty@cafeloyalty.com">loyalty@cafeloyalty.com</a></p><p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Daily 6:30 AM – 7:00 PM</span></p></div></div><div class="container footer-bottom"><span>© 2026 CaféLoyalty. All rights reserved.</span><span><a href="about.html">Privacy Policy</a><a href="about.html">Terms of Service</a></span></div></footer>
+  <script src="../js/products.js"></script><script src="../js/points.js"></script><script src="../js/cart.js"></script><script src="../js/api.js"></script><script src="../js/main.js"></script><script src="../js/check-points.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#F8F3E9">
+  <meta name="description" content="Create a CaféLoyalty demo account.">
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <title>Sign Up — CaféLoyalty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display:wght@600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="../index.html"><img src="../assets/images/logo.png" alt="CaféLoyalty coffee cup badge logo"><span>Café<span>Loyalty</span></span></a>
+    <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation"><a href="../index.html">Home</a><a href="menu.html">Menu</a><a href="order.html">Order</a><a href="check-points.html">Check Points</a><a href="rewards.html">Rewards</a><a href="about.html">About</a></nav>
+    <div class="header-actions"><a class="cart-link" href="order.html" aria-label="View shopping cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2Zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2ZM7.17 14h9.44c.75 0 1.41-.42 1.75-1.06L22 5H5.21L4.27 3H1v2h2l3.6 7.59-1.35 2.45C4.52 16.37 5.48 18 7 18h12v-2H7l1.1-2Z"/></svg><span class="cart-count" data-cart-count hidden>0</span></a><a class="button button-secondary header-login" href="login.html">Login</a><a class="button button-primary header-signup" href="signup.html" aria-current="page">Sign Up</a><button class="mobile-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button></div>
+  </div></header>
+  <main class="container page-main signup-page">
+    <section class="page-intro centered"><span class="eyebrow">Join the neighborhood</span><h1>Create Your Account</h1><p>Save your details and keep your CaféLoyalty rewards close.</p></section>
+    <section class="login-card card-surface">
+      <form id="signup-form" novalidate>
+        <label class="form-field" for="signup-name">Full Name
+          <input id="signup-name" name="name" type="text" autocomplete="name" placeholder="Your full name" minlength="2" required>
+        </label>
+        <label class="form-field" for="signup-phone">Phone Number
+          <input id="signup-phone" name="phone" type="tel" autocomplete="tel" placeholder="(503) 555-0148" required>
+        </label>
+        <label class="form-field" for="signup-email">Email
+          <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <label class="form-field" for="signup-password">Password
+          <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+        </label>
+        <label class="form-field" for="signup-confirm-password">Confirm Password
+          <input id="signup-confirm-password" name="confirm-password" type="password" autocomplete="new-password" minlength="8" required>
+        </label>
+        <button class="button button-primary login-submit" type="submit">Sign Up</button>
+        <p class="login-feedback" id="signup-feedback" role="status" aria-live="polite" hidden></p>
+        <p class="login-alternate">Already have an account? <a href="login.html">Login</a></p>
+        <p class="login-demo-note">Public sign-ups are always customer accounts. Password hashes are stored in this browser for demo purposes only.</p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><a class="brand brand-footer" href="../index.html"><img src="../assets/images/logo.png" alt=""><span>Café<span>Loyalty</span></span></a><h2>Your Coffee, Your Rewards.</h2><p>Modern specialty coffee crafted daily, paired with a simple rewards program that gives back on every cup.</p></div><div><h3>Explore</h3><ul><li><a href="../index.html">Home</a></li><li><a href="menu.html">Coffee Menu</a></li><li><a href="order.html">Order Coffee</a></li><li><a href="check-points.html">Check Points</a></li><li><a href="rewards.html">Rewards</a></li><li><a href="about.html">About Us</a></li></ul></div>  <div class="footer-contact"><h3>Visit & Contact</h3><p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.1 7-13A7 7 0 1 0 5 9c0 5.9 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg><span>371 street, Sen Sok, Phnom Penh</span></p><p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.8-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.1 21 3 13.9 3 5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-2.2.9Z"/></svg><a href="tel:+885716357824">(+885) 716-357-824</a></p><p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:loyalty@cafeloyalty.com">loyalty@cafeloyalty.com</a></p><p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Daily 6:30 AM – 7:00 PM</span></p></div></div><div class="container footer-bottom"><span>© 2026 CaféLoyalty. All rights reserved.</span><span><a href="about.html">Privacy Policy</a><a href="about.html">Terms of Service</a></span></div></footer>
+  <script src="../js/products.js"></script><script src="../js/points.js"></script><script src="../js/cart.js"></script><script src="../js/api.js"></script><script src="../js/main.js"></script><script src="../js/auth.js"></script><script src="../js/signup.js"></script>
+</body>
+</html>
