@@ -95,7 +95,6 @@
         window.CafeUi.reportError(error);
       }
     });
-
     render();
   });
 })();

@@ -42,6 +42,7 @@ async function setup() {
     );
     CREATE TABLE IF NOT EXISTS products (position SERIAL, id TEXT PRIMARY KEY, data JSONB);
   `);
+  await db.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS points INTEGER NOT NULL DEFAULT 0");
   const source = fs.readFileSync(path.join(__dirname, "../client/js/products.js"), "utf8");
   const list = vm.runInNewContext(source.match(/const products = (\[[\s\S]*?\]);/)[1]);
   for (const p of list) {
@@ -126,7 +127,8 @@ app.post("/orders", async (req, res) => {
   }
   const tax = Math.round(subtotal * TAX_RATE * 100) / 100;
   const total = Math.round((subtotal + tax) * 100) / 100;
-  const order = { ...o, items, subtotal: Math.round(subtotal * 100) / 100, tax, total, points, status: "Pending" };
+  const order = { ...o, items, subtotal: Math.round(subtotal * 100) / 100, tax, total, points,
+    status: "Pending", userEmail: req.session.user?.email || null };
   const saved = await db.query(
     "INSERT INTO orders VALUES ($1,$2,$3,$4,now()) ON CONFLICT (id) DO NOTHING",
     [o.id, o.customer.phone, total, JSON.stringify(order)]);
@@ -137,10 +139,55 @@ app.post("/orders", async (req, res) => {
 app.get("/orders", allow("staff", "management"), async (req, res) =>
   res.json((await db.query("SELECT * FROM orders ORDER BY created_at DESC")).rows));
 
-app.post("/rewards/redeem", async (req, res) => {
-  const { phone, rewardId } = req.body;
-  if (!phone || !rewardId) return res.status(400).json({ error: "Missing data" });
-  await db.query("INSERT INTO redemptions (phone, reward_id) VALUES ($1,$2)", [phone, rewardId]);
+// ---------- Points and rewards ----------
+const REWARD_COSTS = {
+  "free-bakery": 100, "free-coffee": 200, "free-cake": 250,
+  "size-upgrade": 40, "one-dollar-off": 80, "bean-bag-discount": 300
+};
+
+app.get("/auth/me", allow("customer", "staff", "management"), async (req, res) => {
+  const { rows } = await db.query(
+    "SELECT name, phone, email, role, points FROM users WHERE email = $1", [req.session.user.email]);
+  res.json(rows[0]);
+});
+
+app.post("/rewards/redeem", allow("customer"), async (req, res) => {
+  const { rewardId } = req.body;
+  if (!Object.hasOwn(REWARD_COSTS, rewardId)) return res.status(400).json({ error: "Unknown reward" });
+  const { email, phone } = req.session.user;
+  const client = await db.connect();
+  try {
+    await client.query("BEGIN");
+    const result = await client.query(
+      "UPDATE users SET points = points - $1 WHERE email = $2 AND points >= $1 RETURNING points",
+      [REWARD_COSTS[rewardId], email]);
+    if (!result.rowCount) {
+      await client.query("ROLLBACK");
+      return res.status(400).json({ error: "Not enough points" });
+    }
+    await client.query("INSERT INTO redemptions (phone, reward_id) VALUES ($1, $2)", [phone, rewardId]);
+    await client.query("COMMIT");
+    res.json({ ok: true, points: result.rows[0].points });
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
+});
+
+app.post("/orders/:id/complete", allow("staff", "management"), async (req, res) => {
+  // one statement: the order is completed and points are added only once
+  const result = await db.query(
+    `WITH done AS (
+       UPDATE orders SET data = jsonb_set(data, '{status}', '"Completed"')
+       WHERE id = $1 AND data->>'status' <> 'Completed'
+       RETURNING data),
+     added AS (
+       UPDATE users SET points = users.points + (done.data->>'points')::int
+       FROM done WHERE users.email = done.data->>'userEmail')
+     SELECT data FROM done`, [req.params.id]);
+  if (!result.rowCount) return res.status(409).json({ error: "Order not found or already completed" });
   res.json({ ok: true });
 });
 
