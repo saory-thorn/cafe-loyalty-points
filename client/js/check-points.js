@@ -5,6 +5,8 @@
     const phoneInput = document.getElementById("lookup-phone");
     const results = document.getElementById("points-results");
     const notFound = document.getElementById("points-not-found");
+    const memberPhoto = document.getElementById("member-photo");
+    const memberInitials = document.getElementById("member-avatar-initials");
 
     const renderCustomer = (customer) => {
       document.getElementById("member-name").textContent = customer.name;
@@ -12,6 +14,12 @@
       document.getElementById("member-cups").textContent = `${customer.totalCupsPurchased} cups`;
       document.getElementById("member-earned").textContent = `${customer.totalPointsEarned} pts`;
       document.getElementById("member-balance").textContent = String(customer.points);
+      memberInitials.textContent = customer.name.trim().charAt(0).toUpperCase() || "C";
+      const savedPhoto = localStorage.getItem(`cafeLoyaltyProfilePhoto:${window.CafeLoyalty.normalizePhone(customer.phone)}`);
+      memberPhoto.hidden = !savedPhoto;
+      memberInitials.hidden = Boolean(savedPhoto);
+      if (savedPhoto) memberPhoto.src = savedPhoto;
+      memberPhoto.alt = `${customer.name}'s profile photo`;
       const bakeryCount = Math.floor(customer.points / 100);
       const coffeeAway = Math.max(0, 200 - customer.points);
       document.getElementById("member-status").textContent = bakeryCount
@@ -60,7 +68,10 @@
       phoneInput.value = button.dataset.demoPhone;
       lookup(phoneInput.value).catch(window.CafeUi.reportError);
     }));
-    phoneInput.value = window.CafeLoyalty.DEMO_PHONE;
+    const session = window.CafeAuth.getSession();
+    phoneInput.value = session?.role === "customer"
+      ? session.phone
+      : window.CafeLoyalty.getActivePhone();
     lookup(phoneInput.value).catch(window.CafeUi.reportError);
   });
 })();

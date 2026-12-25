@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8F3E9">
+  <meta name="description" content="Manage your CaféLoyalty customer profile and order history.">
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <title>My Profile — CaféLoyalty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/animations.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><img src="../assets/images/logo.png" alt="CaféLoyalty coffee cup badge logo"><span>Café<span>Loyalty</span></span></a>
+      <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
+        <a href="../index.html">Home</a><a href="menu.html">Menu</a><a href="order.html">Order</a>
+        <a href="check-points.html">Check Points</a><a href="rewards.html">Rewards</a><a href="about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="cart-link" href="order.html" aria-label="View shopping cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2Zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2ZM7.17 14h9.44c.75 0 1.41-.42 1.75-1.06L22 5H5.21L4.27 3H1v2h2l3.6 7.59-1.35 2.45C4.52 16.37 5.48 18 7 18h12v-2H7l1.1-2Z"/></svg><span class="cart-count" data-cart-count hidden>0</span></a>
+        <a class="button button-secondary header-login" href="login.html">Login</a>
+        <a class="button button-primary header-signup" href="signup.html">Sign Up</a>
+        <button class="mobile-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main class="container page-main account-profile-page">
+    <section class="page-intro">
+      <span class="eyebrow">Your CaféLoyalty account</span>
+      <h1>My Profile</h1>
+      <p>Update your details, add a profile photo, and keep track of your café orders.</p>
+    </section>
+    <section class="account-profile-layout">
+      <article class="account-profile-card card-surface">
+        <div class="account-profile-heading">
+          <div class="account-photo-wrap">
+            <img id="profile-photo" alt="Your profile photo" hidden>
+            <span id="profile-initials" aria-hidden="true">C</span>
+          </div>
+          <div><span class="eyebrow">Customer account</span><h2 id="profile-display-name">Your profile</h2><p id="profile-display-email"></p></div>
+        </div>
+        <div class="account-points"><span>Available loyalty points</span><strong><span id="profile-points">0</span> pts</strong></div>
+        <div class="account-photo-actions">
+          <label class="button button-secondary" for="profile-photo-input">Upload photo</label>
+          <input id="profile-photo-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <button class="button button-outline" id="remove-profile-photo" type="button">Remove photo</button>
+        </div>
+        <p class="account-photo-help">JPG, PNG, or WebP up to 1.5 MB.</p>
+      </article>
+      <section class="account-details-card card-surface">
+        <div class="section-heading"><div><span class="eyebrow">Account settings</span><h2>Personal information</h2><p>These details are used for your account and pickup orders.</p></div></div>
+        <form class="account-profile-form" id="profile-form">
+          <label class="form-field" for="profile-name">Full name<input id="profile-name" name="name" type="text" autocomplete="name" required minlength="2"></label>
+          <label class="form-field" for="profile-email">Email address<input id="profile-email" name="email" type="email" autocomplete="email" required></label>
+          <label class="form-field" for="profile-phone">Phone number<input id="profile-phone" name="phone" type="tel" autocomplete="tel" required></label>
+          <button class="button button-primary" type="submit">Save changes</button>
+          <p class="account-profile-feedback" id="profile-feedback" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+    </section>
+    <section class="account-order-history card-surface">
+      <div class="section-heading"><div><span class="eyebrow">Your activity</span><h2>Order history</h2><p>Your recent orders will appear here.</p></div><a class="text-link" href="order.html">Place an order <span aria-hidden="true">→</span></a></div>
+      <div id="profile-orders" class="account-order-list"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-bottom"><span>© 2026 CaféLoyalty. All rights reserved.</span><span><a href="about.html">Privacy Policy</a><a href="about.html">Terms of Service</a></span></div>
+  </footer>
+  <script src="../js/products.js"></script><script src="../js/points.js"></script><script src="../js/cart.js"></script><script src="../js/api.js"></script><script src="../js/auth.js"></script><script src="../js/main.js"></script><script src="../js/profile.js"></script>
+</body>
+</html>

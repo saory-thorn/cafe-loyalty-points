@@ -44,9 +44,10 @@
           password: password.value
         });
         feedback.dataset.kind = "success";
-        feedback.textContent = `Account created for ${account.name}. You can now log in with your email or phone number.`;
+        feedback.textContent = `Welcome to CaféLoyalty, ${account.name}.`;
         feedback.hidden = false;
         form.reset();
+        window.location.replace(window.CafeAuth.dashboardUrl(account.role));
       } catch (error) {
         feedback.dataset.kind = "error";
         feedback.textContent = error.message || "We couldn't create your account. Please try again.";

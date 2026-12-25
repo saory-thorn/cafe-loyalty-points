@@ -55,6 +55,41 @@
     return key ? readCustomers()[key] || null : null;
   };
 
+  const ensureCustomer = (name, phone) => {
+    const { customers, customer, key } = getOrCreateCustomer(name, phone);
+    customers[key] = customer;
+    saveCustomers(customers);
+    return customer;
+  };
+
+  const updateCustomerProfile = (oldPhone, changes) => {
+    const customers = readCustomers();
+    const oldKey = normalizePhone(oldPhone);
+    const newKey = normalizePhone(changes.phone);
+    if (newKey.length < 7 || newKey.length > 15) throw new Error("Enter a valid phone number.");
+    if (newKey !== oldKey && customers[newKey]) {
+      throw new Error("That phone number is already linked to another member.");
+    }
+
+    const customer = customers[oldKey] || {
+      phone: oldPhone,
+      name: changes.name,
+      points: 0,
+      totalPointsEarned: 0,
+      totalCupsPurchased: 0,
+      transactions: []
+    };
+    customer.name = changes.name;
+    customer.phone = changes.phone;
+    if (newKey !== oldKey) delete customers[oldKey];
+    customers[newKey] = customer;
+    saveCustomers(customers);
+    if (normalizePhone(localStorage.getItem(ACTIVE_PHONE_KEY)) === oldKey) {
+      localStorage.setItem(ACTIVE_PHONE_KEY, customer.phone);
+    }
+    return customer;
+  };
+
   const getOrCreateCustomer = (name, phone) => {
     const key = normalizePhone(phone);
     if (key.length < 7) throw new Error("Enter a valid phone number to earn points.");
@@ -130,6 +165,8 @@
     DEMO_PHONE,
     normalizePhone,
     getCustomer,
+    ensureCustomer,
+    updateCustomerProfile,
     recordPurchase,
     redeemReward,
     getActivePhone: () => localStorage.getItem(ACTIVE_PHONE_KEY) || DEMO_PHONE,

@@ -119,6 +119,27 @@
 .dashboard-note { margin: 14px 0; padding: 12px 14px; border: 1px solid #eadfce; border-radius: 9px; color: #81684e; background: #fbf5eb; font-size: 13px; }
 .dashboard-overlay { display: none; }
 
+.dashboard-body { font-family: var(--body); font-size: clamp(16px, 1vw + 12px, 18px); line-height: 1.65; }
+.dashboard-topbar h1, .dashboard-welcome h2, .dashboard-toolbar h2, .dash-card-heading h2, .dash-card-heading h3,
+.profile-summary h2, .customer-points-banner h2, .mini-reward h3 { font-family: var(--heading); }
+.dashboard-nav a { font-size: 16px; }
+.dashboard-topbar h1 { font-size: clamp(24px, 2.2vw, 32px); }
+.dashboard-welcome h2 { font-size: clamp(26px, 2.4vw, 34px); }
+.dashboard-welcome p, .dashboard-toolbar p, .dash-card-heading p, .customer-points-banner p { font-size: 16px; }
+.dashboard-actions .button, .dash-form .button, .mini-reward .button { font-size: 15px; }
+.dash-input, .dash-select, .dash-field, .dash-field input, .dash-field select { font-size: 16px; }
+.dash-table td, .dash-table td strong, .rank-list strong, .rank-list b, .activity-list li { font-size: 15px; }
+.dash-table th { font-size: 13px; }
+.stat-label, .stat-note, .rank-list small, .dash-table td small, .activity-list small, .dashboard-footer { font-size: 14px; }
+.stat-value { font-size: clamp(22px, 1.8vw, 26px); }
+.point-balance strong, .customer-points-banner strong { font-size: clamp(32px, 3vw, 40px); }
+.dashboard-menu-toggle, .dashboard-logout, .table-action { transition: color 250ms ease, background-color 250ms ease, transform 250ms ease, box-shadow 250ms ease; }
+.dashboard-menu-toggle:hover, .table-action:hover { transform: translateY(-1px); box-shadow: 0 5px 12px -8px rgba(75, 46, 36, .45); }
+.dash-input, .dash-select, .dash-field input, .dash-field select { transition: border-color 250ms ease, box-shadow 250ms ease; }
+.dashboard-sidebar, .dashboard-overlay { transition: transform 300ms ease, opacity 300ms ease, background-color 300ms ease; }
+.stat-card, .dash-card, .mini-reward { transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease; }
+.stat-card:hover, .mini-reward:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -17px rgba(75, 46, 36, .4); }
+
 @media (max-width: 1050px) {
   .stats-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .dash-form { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -159,4 +180,31 @@
   .chart-bars { height: 150px; gap: 5px; padding-inline: 1px; }
   .chart-column span { font-size: 10px; }
   .customer-points-banner { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 760px) {
+  .dashboard-nav a { font-size: 15px; }
+  .dashboard-welcome p, .dashboard-toolbar p, .dash-card-heading p { font-size: 15px; }
+  .dashboard-sidebar { transition: transform 300ms ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-sidebar, .dashboard-overlay { transition: none; }
+}
+
+.dashboard-topbar h1 { font-size: clamp(36px, 4vw, 44px); }
+.dashboard-welcome h2 { font-size: clamp(28px, 3vw, 32px); }
+.dashboard-toolbar h2, .dash-card-heading h2, .dash-card-heading h3 { font-size: 28px; }
+.mini-reward h3 { font-size: 21px; }
+.dashboard-welcome p, .dashboard-toolbar p, .dash-card-heading p, .customer-points-banner p, .mini-reward p { font-size: 16px; }
+.dashboard-actions .button, .dash-form .button, .mini-reward .button { font-size: 16px; }
+.dash-table th { font-size: 14px; }
+.dash-table td, .dash-table td strong, .rank-list strong, .rank-list b, .activity-list li { font-size: 15px; }
+.stat-label, .stat-note, .rank-list small, .dash-table td small, .activity-list small, .dashboard-footer { font-size: 14px; }
+.dashboard-eyebrow { font-size: 13px; }
+
+@media (max-width: 760px) {
+  .dashboard-topbar h1 { font-size: clamp(36px, 9vw, 40px); }
+  .dashboard-welcome h2, .dashboard-toolbar h2, .dash-card-heading h2, .dash-card-heading h3 { font-size: 28px; }
+  .dashboard-nav a { font-size: 16px; }
+  .dashboard-actions .button, .dash-form .button, .mini-reward .button { font-size: 16px; }
 }

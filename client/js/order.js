@@ -1,6 +1,5 @@
 (() => {
   const TAX_RATE = 0.08;
-  const VERIFIED_PHONE_KEY = "cafeLoyaltyDemoVerifiedPhone";
 
   document.addEventListener("DOMContentLoaded", () => {
     const list = document.getElementById("cart-items");
@@ -14,12 +13,9 @@
     const emptyState = document.getElementById("cart-empty-state");
     const form = document.getElementById("checkout-form");
     const confirmation = document.getElementById("order-confirmation");
+    const nameInput = document.getElementById("customer-name");
     const phoneInput = document.getElementById("customer-phone");
-    const verificationStatus = document.getElementById("phone-verification-status");
-    const sendCodeButton = document.getElementById("send-phone-code");
-    const codeEntry = document.getElementById("phone-code-entry");
-    const codeInput = document.getElementById("phone-verification-code");
-    const verifyCodeButton = document.getElementById("verify-phone-code");
+    const emailInput = document.getElementById("customer-email");
     const pickupLocationInput = document.getElementById("pickup-location");
     const locations = {
       "sen-sok": {
@@ -27,85 +23,25 @@
         address: "371 Street, Sen Sok, Phnom Penh"
       }
     };
-    let verifiedPhone = "";
-    let requestedCodeFor = "";
-
     const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     })[character]);
 
-    const refreshPhoneVerification = () => {
-      const phone = window.CafeLoyalty.normalizePhone(phoneInput.value);
-      const savedVerifiedPhone = localStorage.getItem(VERIFIED_PHONE_KEY);
-      if (phone.length >= 7 && phone === savedVerifiedPhone) {
-        verifiedPhone = phone;
-        verificationStatus.textContent = "This phone was verified on this device (demo only).";
-        sendCodeButton.hidden = true;
-        codeEntry.hidden = true;
-        codeInput.required = false;
-        return;
-      }
-      verifiedPhone = "";
-      verificationStatus.textContent = "Phone verification is required before checkout.";
-      sendCodeButton.hidden = false;
-      codeEntry.hidden = true;
-      codeInput.required = false;
-      codeInput.value = "";
-      requestedCodeFor = "";
-    };
-
-    const savedPhone = localStorage.getItem("cafeLoyaltyActivePhone");
-    if (savedPhone) phoneInput.value = savedPhone;
-    refreshPhoneVerification();
-
-    sendCodeButton.addEventListener("click", () => {
-      phoneInput.setCustomValidity("");
-      if (!phoneInput.reportValidity()) return;
-      const phone = window.CafeLoyalty.normalizePhone(phoneInput.value);
-      if (phone.length < 7 || phone.length > 15) {
-        phoneInput.setCustomValidity("Enter a valid phone number.");
-        phoneInput.reportValidity();
-        return;
-      }
-      requestedCodeFor = phone;
-      codeEntry.hidden = false;
-      codeInput.required = true;
-      verificationStatus.textContent = "Demo code generated locally. No SMS was sent.";
-      codeInput.focus();
-    });
-
-    verifyCodeButton.addEventListener("click", () => {
-      codeInput.setCustomValidity("");
-      if (!codeInput.reportValidity()) return;
-      const phone = window.CafeLoyalty.normalizePhone(phoneInput.value);
-      if (phone !== requestedCodeFor) {
-        refreshPhoneVerification();
-        verificationStatus.textContent = "The phone number changed. Get a new demo code.";
-        return;
-      }
-      if (codeInput.value !== "123456") {
-        codeInput.setCustomValidity("For this demo, enter 123456.");
-        codeInput.reportValidity();
-        return;
-      }
-      verifiedPhone = phone;
-      localStorage.setItem(VERIFIED_PHONE_KEY, phone);
-      verificationStatus.textContent = "Phone verified on this device (demo only).";
-      sendCodeButton.hidden = true;
-      codeEntry.hidden = true;
-      codeInput.required = false;
-    });
-
-    phoneInput.addEventListener("input", () => {
-      phoneInput.setCustomValidity("");
-      codeInput.setCustomValidity("");
-      refreshPhoneVerification();
-    });
+    const session = window.CafeAuth.getSession();
+    if (session?.role === "customer") {
+      nameInput.value = session.name;
+      phoneInput.value = session.phone;
+      emailInput.value = session.email;
+    } else {
+      const savedPhone = window.CafeLoyalty.getActivePhone();
+      if (savedPhone) phoneInput.value = savedPhone;
+    }
+    phoneInput.addEventListener("input", () => phoneInput.setCustomValidity(""));
 
     const optionsMarkup = (item) => {
       const product = item.product;
       const controls = [];
-      if (product.category === "Coffee" || product.category === "Other Drinks") {
+      if (["Coffee", "Tea", "Other Drinks"].includes(product.category)) {
         controls.push(`
           <label class="inline-option">Size
             <select data-line-id="${item.lineId}" data-option="size">
@@ -209,11 +145,6 @@
         return;
       }
       phoneInput.setCustomValidity("");
-      if (verifiedPhone !== window.CafeLoyalty.normalizePhone(phone)) {
-        verificationStatus.textContent = "Verify your phone number before placing this order.";
-        sendCodeButton.focus();
-        return;
-      }
       const items = window.CafeCart.getItems();
       if (!items.length) return;
       const orderId = `CL-${Date.now().toString().slice(-7)}`;
@@ -223,7 +154,6 @@
         id: orderId,
         status: "Pending",
         pickupLocation,
-        phoneVerification: "demo",
         customer: {
           name: document.getElementById("customer-name").value.trim(),
           phone,
@@ -244,6 +174,10 @@
       checkoutButton.disabled = true;
       checkoutButton.textContent = "Placing Order…";
       try {
+        const qrCode = window.qrcode(0, "M");
+        qrCode.addData(`CafeLoyalty demo order ${orderId}\nTotal: $${order.total.toFixed(2)}`);
+        qrCode.make();
+        const qrMarkup = qrCode.createSvgTag({ cellSize: 5, margin: 4, scalable: true });
         await window.CafeApi.createOrder(order);
         const savedOrders = JSON.parse(localStorage.getItem("cafeLoyaltyOrders") || "[]");
         savedOrders.unshift(order);
@@ -257,7 +191,11 @@
         window.CafeCart.clear();
         document.getElementById("confirmation-order-id").textContent = orderId;
         document.getElementById("confirmation-location").textContent = pickupLocation.address;
+        document.getElementById("confirmation-order-total").textContent = window.CafeProducts.formatPrice(order.total);
         document.getElementById("confirmation-points").textContent = `+${order.items.reduce((sum, item) => sum + window.CafeProducts.getPointsPerItem(window.CafeProducts.getById(item.productId)) * item.quantity, 0)} points added to ${customer.name}'s balance.`;
+        const qrContainer = document.getElementById("order-qr-code");
+        qrContainer.innerHTML = qrMarkup;
+        qrContainer.setAttribute("aria-label", `QR code for order ${orderId}, total ${window.CafeProducts.formatPrice(order.total)}`);
         confirmation.hidden = false;
         confirmation.scrollIntoView({ behavior: "smooth", block: "center" });
         window.CafeUi.showToast("Your demo order was saved on this device.");

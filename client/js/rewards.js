@@ -32,20 +32,39 @@
     const balance = document.getElementById("rewards-balance");
     const progressText = document.getElementById("rewards-progress-text");
     const progressBar = document.getElementById("rewards-progress-bar");
+    const progressRemaining = document.getElementById("rewards-progress-remaining");
+    const memberPhoto = document.getElementById("rewards-member-photo");
+    const memberInitials = document.getElementById("rewards-member-initials");
     const notice = document.getElementById("redemption-notice");
-    let activePhone = window.CafeLoyalty.getActivePhone();
+    const session = window.CafeAuth.getSession();
+    let activePhone = session?.role === "customer"
+      ? session.phone
+      : window.CafeLoyalty.getActivePhone();
 
     const render = () => {
-      const customer = window.CafeLoyalty.getCustomer(activePhone);
+      let customer = window.CafeLoyalty.getCustomer(activePhone);
       if (!customer) {
-        activePhone = window.CafeLoyalty.DEMO_PHONE;
-        return render();
+        if (session?.role === "customer") {
+          customer = window.CafeLoyalty.ensureCustomer(session.name, session.phone);
+        } else {
+          activePhone = window.CafeLoyalty.DEMO_PHONE;
+          customer = window.CafeLoyalty.getCustomer(activePhone);
+        }
       }
       memberName.textContent = customer.name;
       balance.textContent = String(customer.points);
       const coffeeProgress = Math.min(100, Math.round(customer.points / 200 * 100));
       progressText.textContent = `Next Free Coffee: ${Math.min(customer.points, 200)} / 200 pts`;
       progressBar.style.width = `${coffeeProgress}%`;
+      progressRemaining.textContent = customer.points >= 200
+        ? "Free coffee unlocked"
+        : `${200 - customer.points} pts needed`;
+      memberInitials.textContent = customer.name.trim().charAt(0).toUpperCase() || "C";
+      const savedPhoto = localStorage.getItem(`cafeLoyaltyProfilePhoto:${window.CafeLoyalty.normalizePhone(customer.phone)}`);
+      memberPhoto.hidden = !savedPhoto;
+      memberInitials.hidden = Boolean(savedPhoto);
+      memberPhoto.alt = `${customer.name}'s profile photo`;
+      if (savedPhoto) memberPhoto.src = savedPhoto;
       const renderCards = (group) => group.map((reward) => {
         const eligible = customer.points >= reward.points;
         const remaining = Math.max(0, reward.points - customer.points);
@@ -74,10 +93,14 @@
       quickCards.innerHTML = renderCards(rewards.filter((reward) => reward.category === "Quick Perks & Discounts"));
     };
 
-    cards.addEventListener("click", async (event) => {
+    const redeemReward = async (event) => {
       const button = event.target.closest(".redeem-button");
       if (!button || button.disabled) return;
       const reward = rewards.find((item) => item.id === button.dataset.rewardId);
+      if (!reward) {
+        window.CafeUi.showToast("That reward is no longer available.", "error");
+        return;
+      }
       try {
         await window.CafeApi.redeemReward({ phone: activePhone, rewardId: reward.id });
         const result = window.CafeLoyalty.redeemReward(activePhone, reward);
@@ -94,7 +117,9 @@
       } catch (error) {
         window.CafeUi.reportError(error);
       }
-    });
+    };
+    cards.addEventListener("click", redeemReward);
+    quickCards.addEventListener("click", redeemReward);
 
     render();
   });

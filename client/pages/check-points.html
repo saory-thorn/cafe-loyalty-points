@@ -6,8 +6,9 @@
   <link rel="icon" type="image/png" href="../assets/images/logo.png">
   <title>Check Your Points — CaféLoyalty</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display:wght@600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/animations.js" defer></script>
 </head>
 <body>
   <header class="site-header"><div class="container header-inner">
@@ -19,14 +20,14 @@
     <section class="page-intro centered"><span class="eyebrow">Instant loyalty balance</span><h1>Check Your Points</h1><p>Enter your phone number below to view your current loyalty points, total cups purchased, and recent reward activity.</p></section>
     <section class="lookup-card card-surface">
       <form id="points-lookup-form">
-        <label class="form-field" for="lookup-phone">Phone Number<input id="lookup-phone" name="phone" type="tel" autocomplete="tel" placeholder="Enter your phone number" pattern="[0-9+() -]{7,20}" required></label>
+        <label class="form-field" for="lookup-phone">Phone Number<input id="lookup-phone" name="phone" type="tel" autocomplete="tel" placeholder="Enter your phone number" required></label>
         <button class="button button-primary" type="submit"><span aria-hidden="true">⌕</span> Search Points</button>
       </form>
       <div class="sample-members"><span>Try sample member:</span><button type="button" data-demo-phone="(503) 555-0148">(503) 555-0148</button><button type="button" data-demo-phone="(503) 555-0182">(503) 555-0182</button></div>
     </section>
     <section class="points-results" id="points-results" hidden>
       <div class="member-card">
-        <div class="member-profile"><img src="../assets/images/stitch-check-points/image_1.png" alt=""><div><span class="eyebrow">Active Member</span><h2 id="member-name">Maya Lin</h2><span id="member-phone">(503) 555-0148</span></div></div>
+        <div class="member-profile"><span class="member-avatar"><img id="member-photo" alt="" hidden><span id="member-avatar-initials" aria-hidden="true">C</span></span><div><span class="eyebrow">Active Member</span><h2 id="member-name">Customer</h2><span id="member-phone"></span></div></div>
         <a class="button button-secondary" href="rewards.html">Redeem Rewards <span aria-hidden="true">→</span></a>
         <div class="member-stats"><div><span>Total Cups Purchased</span><strong id="member-cups">14 cups</strong></div><div><span>Total Points Earned</span><strong id="member-earned">240 pts</strong></div><div class="member-balance"><span>Current Loyalty Balance</span><strong><b id="member-balance">140</b> <small>pts</small></strong></div></div>
         <p class="member-status" id="member-status"></p>
@@ -46,6 +47,6 @@
     </section>
   </main>
   <footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><a class="brand brand-footer" href="../index.html"><img src="../assets/images/logo.png" alt=""><span>Café<span>Loyalty</span></span></a><h2>Your Coffee, Your Rewards.</h2><p>Modern specialty coffee crafted daily, paired with a simple rewards program that gives back on every cup.</p></div><div><h3>Explore</h3><ul><li><a href="../index.html">Home</a></li><li><a href="menu.html">Coffee Menu</a></li><li><a href="order.html">Order Coffee</a></li><li><a href="check-points.html">Check Points</a></li><li><a href="rewards.html">Rewards</a></li><li><a href="about.html">About Us</a></li></ul></div>  <div class="footer-contact"><h3>Visit & Contact</h3><p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.1 7-13A7 7 0 1 0 5 9c0 5.9 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg><span>371 street, Sen Sok, Phnom Penh</span></p><p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.8-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.1 21 3 13.9 3 5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-2.2.9Z"/></svg><a href="tel:+885716357824">(+885) 716-357-824</a></p><p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:loyalty@cafeloyalty.com">loyalty@cafeloyalty.com</a></p><p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Daily 6:30 AM – 7:00 PM</span></p></div></div><div class="container footer-bottom"><span>© 2026 CaféLoyalty. All rights reserved.</span><span><a href="about.html">Privacy Policy</a><a href="about.html">Terms of Service</a></span></div></footer>
-  <script src="../js/products.js"></script><script src="../js/points.js"></script><script src="../js/cart.js"></script><script src="../js/api.js"></script><script src="../js/main.js"></script><script src="../js/check-points.js"></script>
+  <script src="../js/products.js"></script><script src="../js/points.js"></script><script src="../js/cart.js"></script><script src="../js/api.js"></script><script src="../js/auth.js"></script><script src="../js/main.js"></script><script src="../js/check-points.js"></script>
 </body>
 </html>

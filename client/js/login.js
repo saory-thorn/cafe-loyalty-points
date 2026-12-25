@@ -34,7 +34,7 @@
       try {
         const account = await window.CafeAuth.login(identifier.value.trim(), password.value, rememberMe.checked);
         feedback.dataset.kind = "success";
-        feedback.textContent = `Welcome back, ${account.name}. Opening your dashboard…`;
+        feedback.textContent = `Welcome back, ${account.name}. Opening CaféLoyalty…`;
         feedback.hidden = false;
         password.value = "";
         window.location.href = window.CafeAuth.dashboardUrl(account.role);

@@ -27,7 +27,12 @@
   const headings = Object.fromEntries(roleViews.map(([key, label]) => [key, label]));
   const view = new URLSearchParams(location.search).get("view") || "overview";
   const session = window.ProtectedRoute();
-  if (!session || !window.RoleGuard(role, view, roleViews.map(([key]) => key))) return;
+  if (!session) return;
+  if (session.role === "customer") {
+    window.location.replace(window.CafeAuth.homeUrl());
+    return;
+  }
+  if (!window.RoleGuard(role, view, roleViews.map(([key]) => key))) return;
   const content = document.getElementById("dashboard-content");
   let editingProductId = "";
   let editingStaffId = "";
@@ -233,13 +238,13 @@
     <div class="dash-card-heading"><div><h2>Demo environment</h2><p>These controls are local to this browser.</p></div></div>
     <div class="dashboard-note">Management access is assigned from the signed-in demo account. Authentication and role checks in this front-end prototype are not production security.</div>
     <p><strong>Signed in as:</strong> ${escapeHtml(session.name)} (${escapeHtml(session.email)})</p>
-    <p><strong>Role:</strong> Management</p>
+    <p><strong>Role:</strong> Admin</p>
     </section>`;
   const staffPage = () => {
     const allStaff = staff();
     const editing = allStaff.find((item) => item.id === editingStaffId);
     const editor = `<section class="dash-card dash-form-card"><div class="dash-card-heading"><div><h2>${editing ? "Edit staff member" : "Add staff member"}</h2><p>Assign a role for this front-end demo.</p></div></div>
-      <form class="dash-form" data-form="staff"><label class="dash-field">Full name<input name="name" required minlength="2" value="${escapeHtml(editing?.name || "")}"></label><label class="dash-field">Email<input name="email" type="email" required value="${escapeHtml(editing?.email || "")}"></label><label class="dash-field">Phone<input name="phone" type="tel" required value="${escapeHtml(editing?.phone || "")}"></label><label class="dash-field">Role<select name="role"><option ${editing?.role === "Admin Staff" || !editing ? "selected" : ""}>Admin Staff</option><option ${editing?.role === "Management" ? "selected" : ""}>Management</option></select></label><div class="form-actions"><button class="button button-primary" type="submit">${editing ? "Save profile" : "Add staff"}</button>${editing ? '<button class="button button-outline" type="button" data-staff-cancel>Cancel</button>' : ""}</div></form></section>`;
+      <form class="dash-form" data-form="staff"><label class="dash-field">Full name<input name="name" required minlength="2" value="${escapeHtml(editing?.name || "")}"></label><label class="dash-field">Email<input name="email" type="email" required value="${escapeHtml(editing?.email || "")}"></label><label class="dash-field">Phone<input name="phone" type="tel" required value="${escapeHtml(editing?.phone || "")}"></label><label class="dash-field">Role<select name="role"><option value="staff" ${editing?.role !== "Management" ? "selected" : ""}>Staff</option><option value="management" ${editing?.role === "Management" ? "selected" : ""}>Admin</option></select></label><label class="dash-field">Temporary password<input name="password" type="password" minlength="8" ${editing ? "" : "required"} autocomplete="new-password" placeholder="${editing ? "Leave blank to keep current" : "At least 8 characters"}"></label><div class="form-actions"><button class="button button-primary" type="submit">${editing ? "Save profile" : "Create account"}</button>${editing ? '<button class="button button-outline" type="button" data-staff-cancel>Cancel</button>' : ""}</div></form></section>`;
     const rows = allStaff.map((item) => `<tr><td><strong>${escapeHtml(item.name)}</strong></td><td>${escapeHtml(item.email)}</td><td>${escapeHtml(item.phone)}</td><td>${escapeHtml(item.role)}</td><td>${item.active ? '<span class="status-pill status-completed">Active</span>' : '<span class="status-pill status-cancelled">Inactive</span>'}</td><td><div class="row-actions"><button class="table-action" type="button" data-staff-edit="${escapeHtml(item.id)}">Edit</button><button class="table-action danger" type="button" data-staff-delete="${escapeHtml(item.id)}">Remove</button></div></td></tr>`).join("");
     return `${renderWelcome("Staff management", "Maintain team profiles and demo access roles.")}${editor}${table(["Staff member","Email","Phone","Role","Status",""],rows,"No staff profiles yet.")}`;
   };
@@ -438,7 +443,7 @@
     }
   };
 
-  const onSubmit = (event) => {
+  const onSubmit = async (event) => {
     const form = event.target.closest("form[data-form]");
     if (!form) return;
     event.preventDefault();
@@ -484,11 +489,20 @@
         notify(wasEditing?"Reward updated.":"Reward added.");
       } else if (form.dataset.form === "staff") {
         const all = staff();
-        const record = { id: editingStaffId || `staff-${slug(data.name)}-${Date.now().toString().slice(-4)}`, name:data.name.trim(),email:data.email.trim(),phone:data.phone.trim(),role:data.role,active:true };
+        const wasEditing = Boolean(editingStaffId);
+        await window.CafeAuth.upsertManagedAccount(data);
+        const record = {
+          id: editingStaffId || `staff-${slug(data.name)}-${Date.now().toString().slice(-4)}`,
+          name: data.name.trim(),
+          email: data.email.trim(),
+          phone: data.phone.trim(),
+          role: data.role === "management" ? "Management" : "Admin Staff",
+          active: true
+        };
         set(KEYS.staff,editingStaffId?all.map((item)=>item.id===editingStaffId?record:item):[...all,record]);
         editingStaffId="";
         render();
-        notify("Staff profile saved.");
+        notify(wasEditing ? "Staff account updated." : "Account assigned successfully.");
       } else if (form.dataset.form === "member-lookup") {
         const member = customerByPhone(data.phone);
         const result = document.getElementById("member-lookup-result");

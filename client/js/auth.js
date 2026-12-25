@@ -11,13 +11,15 @@
     const destinations = {
       management: "management/dashboard/",
       staff: "staff/dashboard/",
-      customer: "dashboards/customer.html"
+      customer: "index.html"
     };
     const destination = destinations[role];
     if (!destination) throw new Error("This account has no dashboard destination.");
     return new URL(destination, appRoot).href;
   };
+  const profileUrl = () => new URL("pages/profile.html", appRoot).href;
   const loginUrl = () => new URL("pages/login.html", appRoot).href;
+  const homeUrl = () => new URL("index.html", appRoot).href;
 
   const saveSession = (account, rememberMe) => {
     const session = {
@@ -86,7 +88,55 @@
       createdAt: new Date().toISOString()
     };
     localStorage.setItem(ACCOUNTS_KEY, JSON.stringify([...accounts, account]));
-    return { name: account.name, phone: account.phone, email: account.email, role: account.role };
+    const session = saveSession(account, true);
+    if (window.CafeLoyalty) {
+      window.CafeLoyalty.ensureCustomer(account.name, account.phone);
+      window.CafeLoyalty.setActivePhone(account.phone);
+    }
+    return session;
+  };
+
+  const upsertManagedAccount = async ({ name, phone, email, password, role }) => {
+    const session = getSession();
+    if (!session || session.role !== "management") {
+      throw new Error("Only an administrator can assign staff or administrator accounts.");
+    }
+    if (!["staff", "management"].includes(role)) {
+      throw new Error("Choose a valid staff or administrator role.");
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+    if (mockUsers.some((account) => account.email === normalizedEmail)) {
+      throw new Error("That email belongs to a protected demo account.");
+    }
+
+    const accounts = readAccounts();
+    const existing = accounts.find((account) => account.email.toLowerCase() === normalizedEmail);
+    if (existing) {
+      existing.name = name.trim();
+      existing.phone = phone.trim();
+      existing.role = role;
+      if (password) {
+        existing.salt = createSalt();
+        existing.passwordHash = await hashPassword(password, existing.salt);
+      }
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+      return existing;
+    }
+    if (!password) throw new Error("Set a temporary password to create this account.");
+
+    const salt = createSalt();
+    const account = {
+      name: name.trim(),
+      phone: phone.trim(),
+      email: normalizedEmail,
+      role,
+      salt,
+      passwordHash: await hashPassword(password, salt),
+      createdAt: new Date().toISOString()
+    };
+    localStorage.setItem(ACCOUNTS_KEY, JSON.stringify([...accounts, account]));
+    return account;
   };
 
   const login = async (email, password, rememberMe = false) => {
@@ -94,14 +144,24 @@
     const mockAccount = mockUsers.find((candidate) => candidate.email === normalizedEmail);
     if (mockAccount) {
       if (mockAccount.password !== password) throw new Error("The password is incorrect. Please try again.");
-      return saveSession(mockAccount, rememberMe);
+      const session = saveSession(mockAccount, rememberMe);
+      if (session.role === "customer" && window.CafeLoyalty) {
+        window.CafeLoyalty.ensureCustomer(session.name, session.phone);
+        window.CafeLoyalty.setActivePhone(session.phone);
+      }
+      return session;
     }
 
     const account = readAccounts().find((candidate) => candidate.email.toLowerCase() === normalizedEmail);
     if (!account) throw new Error("No demo account matches that email. Sign up first.");
     const passwordHash = await hashPassword(password, account.salt);
     if (passwordHash !== account.passwordHash) throw new Error("The password is incorrect. Please try again.");
-    return saveSession(account, rememberMe);
+    const session = saveSession(account, rememberMe);
+    if (session.role === "customer" && window.CafeLoyalty) {
+      window.CafeLoyalty.ensureCustomer(session.name, session.phone);
+      window.CafeLoyalty.setActivePhone(session.phone);
+    }
+    return session;
   };
 
   const getSession = () => {
@@ -126,6 +186,64 @@
     const storage = localStorage.getItem(SESSION_KEY) ? localStorage : sessionStorage;
     storage.setItem(SESSION_KEY, JSON.stringify(updated));
     return updated;
+  };
+
+  const updateCustomerProfile = ({ name, phone, email }) => {
+    const current = getSession();
+    if (!current || current.role !== "customer") {
+      throw new Error("Sign in as a customer to update your profile.");
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+    const normalizedPhone = phone.replace(/\D/g, "");
+    if (normalizedPhone.length < 7 || normalizedPhone.length > 15) {
+      throw new Error("Enter a valid phone number.");
+    }
+
+    const accounts = readAccounts();
+    const accountIndex = accounts.findIndex((account) => account.email.toLowerCase() === current.email);
+    if (accountIndex === -1) throw new Error("Your customer account could not be found.");
+    const duplicateEmail = mockUsers.some((account) => account.email === normalizedEmail) ||
+      accounts.some((account, index) => index !== accountIndex && account.email.toLowerCase() === normalizedEmail);
+    const duplicatePhone = mockUsers.some((account) => account.phone.replace(/\D/g, "") === normalizedPhone) ||
+      accounts.some((account, index) => index !== accountIndex && account.phone.replace(/\D/g, "") === normalizedPhone);
+    if (duplicateEmail || duplicatePhone) {
+      throw new Error("That email or phone number is already linked to another account.");
+    }
+
+    let updatedOrders = null;
+    const savedOrders = localStorage.getItem("cafeLoyaltyOrders");
+    if (savedOrders !== null) {
+      try {
+        const orders = JSON.parse(savedOrders);
+        if (!Array.isArray(orders)) throw new TypeError("Order data must be a list.");
+        const previousPhone = current.phone.replace(/\D/g, "");
+        updatedOrders = orders.map((order) => {
+          if (String(order.customer?.phone || "").replace(/\D/g, "") !== previousPhone) return order;
+          return {
+            ...order,
+            customer: { ...order.customer, name: name.trim(), phone: phone.trim(), email: normalizedEmail }
+          };
+        });
+      } catch (error) {
+        console.error("Could not read saved CaféLoyalty orders.", error);
+        throw new Error("Saved order data is invalid. Clear this site's demo data and try again.");
+      }
+    }
+
+    const updatedAccount = {
+      ...accounts[accountIndex],
+      name: name.trim(),
+      phone: phone.trim(),
+      email: normalizedEmail
+    };
+    if (window.CafeLoyalty) {
+      window.CafeLoyalty.updateCustomerProfile(current.phone, updatedAccount);
+    }
+    if (updatedOrders) localStorage.setItem("cafeLoyaltyOrders", JSON.stringify(updatedOrders));
+    accounts[accountIndex] = updatedAccount;
+    localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+    return updateSession({ name: updatedAccount.name, phone: updatedAccount.phone, email: normalizedEmail });
   };
 
   const logout = () => {
@@ -160,7 +278,10 @@
     return true;
   };
 
-  window.CafeAuth = { register, login, getSession, updateSession, logout, dashboardUrl, loginUrl };
+  window.CafeAuth = {
+    register, login, upsertManagedAccount, getSession, updateSession, updateCustomerProfile, logout,
+    dashboardUrl, profileUrl, loginUrl, homeUrl
+  };
   window.ProtectedRoute = ProtectedRoute;
   window.RoleGuard = RoleGuard;
 })();

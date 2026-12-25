@@ -6,8 +6,9 @@
   <link rel="icon" type="image/png" href="../assets/images/logo.png">
   <title>Your Order — CaféLoyalty</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display:wght@600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/animations.js" defer></script>
 </head>
 <body>
   <header class="site-header"><div class="container header-inner">
@@ -23,7 +24,7 @@
         <div id="cart-items" class="cart-items"></div>
         <div id="cart-empty-state" class="empty-state cart-empty"><span aria-hidden="true">☕</span><h2>Your cart is empty</h2><p>Browse our menu to add coffee, cakes, and bakery items—earn 10 pts per cup or cake, and 5 pts per bakery item.</p><a class="button button-primary" href="menu.html">Explore Menu</a></div>
         <form class="customer-form card-surface" id="checkout-form">
-          <div class="panel-heading"><div><h2>Pickup information</h2><p>Confirm the café location and verify your phone before placing your first order.</p></div></div>
+          <div class="panel-heading"><div><h2>Pickup information</h2><p>Enter your contact details and choose a café location for your order.</p></div></div>
           <div class="form-grid">
             <label class="form-field">Your Name<input id="customer-name" name="name" type="text" autocomplete="name" placeholder="Name for pickup" required minlength="2"></label>
             <label class="form-field">Phone Number<input id="customer-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(503) 555-0148" required></label>
@@ -40,17 +41,6 @@
             <p>371 Street, Sen Sok, Phnom Penh</p>
             <a href="https://www.google.com/maps/search/?api=1&amp;query=371+Street%2C+Sen+Sok%2C+Phnom+Penh" target="_blank" rel="noopener noreferrer">Open directions</a>
           </div>
-          <div class="phone-verification" aria-live="polite">
-            <p class="phone-verification-status" id="phone-verification-status" role="status">Phone verification is required before checkout.</p>
-            <button class="button button-secondary" id="send-phone-code" type="button">Get demo verification code</button>
-            <div class="phone-code-entry" id="phone-code-entry" hidden>
-              <label class="form-field" for="phone-verification-code">Demo verification code
-                <input id="phone-verification-code" name="verification-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit code">
-              </label>
-              <button class="button button-secondary" id="verify-phone-code" type="button">Verify phone</button>
-            </div>
-            <p class="form-note">Demo only: no SMS is sent. The demo code is 123456; this does not verify a real phone number.</p>
-          </div>
           <p class="form-note">Demo checkout only. Your order and loyalty activity are saved in this browser's LocalStorage.</p>
         </form>
       </section>
@@ -65,10 +55,10 @@
       </aside>
     </div>
     <section class="confirmation-card" id="order-confirmation" hidden>
-      <span class="confirmation-icon" aria-hidden="true">✓</span><div><h2>Order Confirmed!</h2><p>Your demo order <strong id="confirmation-order-id"></strong> is ready for pickup in 5 minutes.</p><p>Pickup location: <strong id="confirmation-location"></strong></p><p id="confirmation-points"></p></div><a class="button button-secondary" href="check-points.html">Check Points</a>
+      <span class="confirmation-icon" aria-hidden="true">✓</span><div><h2>Order Confirmed!</h2><p>Your demo order <strong id="confirmation-order-id"></strong> is ready for pickup in 5 minutes.</p><p>Pickup location: <strong id="confirmation-location"></strong></p><p>Total: <strong id="confirmation-order-total"></strong></p><p id="confirmation-points"></p><div class="confirmation-qr"><div id="order-qr-code" class="order-qr-code" role="img" aria-label="QR code for your order"></div><div><h3>Scan your order QR</h3><p>This temporary demo QR shows your order number and total. It does not process a payment.</p></div></div></div><a class="button button-secondary" href="check-points.html">Check Points</a>
     </section>
   </main>
   <footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><a class="brand brand-footer" href="../index.html"><img src="../assets/images/logo.png" alt=""><span>Café<span>Loyalty</span></span></a><h2>Your Coffee, Your Rewards.</h2><p>Modern specialty coffee crafted daily, paired with a simple rewards program that gives back on every cup.</p></div><div><h3>Explore</h3><ul><li><a href="../index.html">Home</a></li><li><a href="menu.html">Coffee Menu</a></li><li><a href="order.html">Order Coffee</a></li><li><a href="check-points.html">Check Points</a></li><li><a href="rewards.html">Rewards</a></li><li><a href="about.html">About Us</a></li></ul></div>  <div class="footer-contact"><h3>Visit & Contact</h3><p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.1 7-13A7 7 0 1 0 5 9c0 5.9 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg><span>371 street, Sen Sok, Phnom Penh</span></p><p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.8-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.1 21 3 13.9 3 5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-2.2.9Z"/></svg><a href="tel:+885716357824">(+885) 716-357-824</a></p><p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:loyalty@cafeloyalty.com">loyalty@cafeloyalty.com</a></p><p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Daily 6:30 AM – 7:00 PM</span></p></div></div><div class="container footer-bottom"><span>© 2026 CaféLoyalty. All rights reserved.</span><span><a href="about.html">Privacy Policy</a><a href="about.html">Terms of Service</a></span></div></footer>
-  <script src="../js/products.js"></script><script src="../js/points.js"></script><script src="../js/cart.js"></script><script src="../js/api.js"></script><script src="../js/main.js"></script><script src="../js/order.js"></script>
+  <script src="../js/products.js"></script><script src="../js/points.js"></script><script src="../js/cart.js"></script><script src="../js/api.js"></script><script src="../js/auth.js"></script><script src="../js/main.js"></script><script src="../js/qrcode-generator.js"></script><script src="../js/order.js"></script>
 </body>
 </html>

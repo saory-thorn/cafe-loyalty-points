@@ -1,0 +1,9 @@
+{
+  "name": "cafe-loyalty-client",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser-side dependencies for the CaféLoyalty client.",
+  "dependencies": {
+    "qrcode-generator": "^2.0.4"
+  }
+}
