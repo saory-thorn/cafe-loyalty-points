@@ -32,6 +32,7 @@
   let photoChanged = false;
   let toastTimer;
   let redemptionPending = false;
+  let pendingReward = null;
 
   const readAccounts = () => {
     const raw = localStorage.getItem(ACCOUNTS_KEY);
@@ -327,7 +328,7 @@
     toast("Your profile has been updated.");
   };
 
-  const redeemReward = (button) => {
+  const requestRewardRedemption = (button) => {
     if (redemptionPending || button.disabled) return;
     const customer = getCurrentCustomer();
     const reward = REWARDS.find((item) => item.name === button.dataset.reward);
@@ -347,6 +348,21 @@
       }
       return;
     }
+    pendingReward = reward;
+    renderRedemptionPrompt(reward, customer.points);
+    const dialog = document.querySelector("[data-redemption-dialog]");
+    dialog.setAttribute("aria-label", "Confirm reward redemption");
+    dialog.showModal();
+  };
+
+  const confirmRewardRedemption = () => {
+    if (redemptionPending || !pendingReward) return;
+    const reward = pendingReward;
+    const customer = getCurrentCustomer();
+    if (!customer) throw new Error("Sign in to redeem a reward.");
+    if (customer.points < reward.points) {
+      throw new Error(`You need ${reward.points - customer.points} more points to redeem this reward.`);
+    }
     redemptionPending = true;
     document.querySelectorAll("[data-redeem]").forEach((item) => { item.disabled = true; });
     const description = reward.name;
@@ -363,8 +379,8 @@
       const receipt = { product: description, image: reward.image, points: reward.points, remaining: customer.points, date };
       sessionStorage.setItem(REDEMPTION_KEY, JSON.stringify(receipt));
       updateCustomerViews();
-      renderRedemptionConfirmation();
-      document.querySelector("[data-redemption-dialog]").showModal();
+      renderRedemptionSuccess();
+      document.querySelector("[data-redemption-dialog]").setAttribute("aria-label", "Reward redemption successful");
       completed = true;
     } catch (error) {
       if (!saved) {
@@ -393,11 +409,16 @@
       </article>`).join("")}</div></section>`).join("");
   };
 
-  const renderRedemptionConfirmation = (target = document.querySelector("[data-redemption-success]")) => {
+  const renderRedemptionPrompt = (reward, points, target = document.querySelector("[data-redemption-success]")) => {
+    if (!target) return;
+    target.innerHTML = `<div class="redemption-card redemption-confirm-card"><button class="redemption-close" type="button" data-cancel-redemption aria-label="Cancel reward redemption">×</button><span class="eyebrow">One last step</span><h1>Redeem this reward?</h1><p>Confirm to use your points for this treat.</p><img class="redemption-photo" src="${reward.image}" alt="${escapeText(reward.name)}"><h2>${escapeText(reward.name)}</h2><dl class="redemption-details"><div><dt>Points to use</dt><dd>${reward.points} pts</dd></div><div><dt>Points after redemption</dt><dd>${points - reward.points} pts</dd></div></dl><div class="redemption-actions"><button class="button button-outline" type="button" data-cancel-redemption>Back</button><button class="button button-primary" type="button" data-confirm-redemption>Confirm</button></div></div>`;
+  };
+
+  const renderRedemptionSuccess = (target = document.querySelector("[data-redemption-success]")) => {
     if (!target) return;
     const receipt = JSON.parse(sessionStorage.getItem(REDEMPTION_KEY) || "null");
     if (!receipt) return;
-    target.innerHTML = `<div class="redemption-card"><button class="redemption-close" type="button" data-close-redemption aria-label="Close redemption confirmation">×</button><span class="success-mark" aria-hidden="true">✓</span><span class="eyebrow">A little something, just for you</span><h1>Congratulations!</h1><p>Your reward has been successfully redeemed.</p><img class="redemption-photo" src="${receipt.image}" alt="${escapeText(receipt.product)}"><h2>${escapeText(receipt.product)}</h2><dl class="redemption-details"><div><dt>Points used</dt><dd>${Number(receipt.points)} pts</dd></div><div><dt>Remaining points</dt><dd>${Number(receipt.remaining)} pts</dd></div><div><dt>Redemption date</dt><dd>${new Date(receipt.date).toLocaleString("en", { dateStyle: "medium", timeStyle: "short" })}</dd></div></dl><button class="button button-primary" type="button" data-close-redemption>Back to Rewards</button></div>`;
+    target.innerHTML = `<div class="redemption-card"><button class="redemption-close" type="button" data-close-redemption aria-label="Close redemption confirmation">×</button><span class="success-mark" aria-hidden="true">✓</span><span class="eyebrow">A little something, just for you</span><h1>Congratulations!</h1><p>Your reward has been successfully redeemed.</p><img class="redemption-photo" src="${receipt.image}" alt="${escapeText(receipt.product)}"><h2>${escapeText(receipt.product)}</h2><dl class="redemption-details"><div><dt>Points used</dt><dd>${Number(receipt.points)} pts</dd></div><div><dt>Remaining points</dt><dd>${Number(receipt.remaining)} pts</dd></div><div><dt>Redemption date</dt><dd>${new Date(receipt.date).toLocaleString("en", { dateStyle: "medium", timeStyle: "short" })}</dd></div></dl></div>`;
   };
 
   const updatePassword = async (form) => {
@@ -442,11 +463,18 @@
       if (menu?.open && !menu.contains(event.target)) menu.open = false;
       const redeemButton = event.target.closest("[data-redeem]");
       if (redeemButton) {
-        try { redeemReward(redeemButton); }
+        try { requestRewardRedemption(redeemButton); }
         catch (error) { toast(error.message, "error"); }
       }
       if (event.target.closest("[data-close-redemption]")) {
         document.querySelector("[data-redemption-dialog]")?.close();
+      }
+      if (event.target.closest("[data-cancel-redemption]")) {
+        document.querySelector("[data-redemption-dialog]")?.close();
+      }
+      if (event.target.closest("[data-confirm-redemption]")) {
+        try { confirmRewardRedemption(); }
+        catch (error) { toast(error.message, "error"); }
       }
     });
     document.querySelectorAll("[data-logout]").forEach((button) => button.addEventListener("click", () => {
@@ -529,7 +557,9 @@
     });
     const redemptionDialog = document.querySelector("[data-redemption-dialog]");
     redemptionDialog?.addEventListener("close", () => {
+      pendingReward = null;
       sessionStorage.removeItem(REDEMPTION_KEY);
+      redemptionDialog.setAttribute("aria-label", "Reward redemption");
       document.querySelectorAll("[data-redeem]").forEach((button) => { button.disabled = false; });
     });
     redemptionDialog?.addEventListener("click", (event) => {
