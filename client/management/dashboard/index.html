@@ -1,40 +1,50 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F8F3E9">
-  <link rel="icon" type="image/png" href="../../assets/images/logo.png">
-  <title>Management Dashboard — CaféLoyalty</title>
+  <title>Admin Dashboard — CaféLoyalty</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display:wght@600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/style.css">
-  <link rel="stylesheet" href="../../dashboards/dashboard.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="icon" type="image/png" href="../../assets/images/logo.png">
+  <link rel="stylesheet" href="../../css/app.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <script src="../../js/app.js" defer></script>
 </head>
-<body class="dashboard-body" data-dashboard-role="management">
-  <div class="dashboard-frame">
-    <aside class="dashboard-sidebar" id="dashboard-sidebar">
-      <a class="brand dashboard-brand" href="../../index.html"><img src="../../assets/images/logo.png" alt=""><span>Café<span>Loyalty</span></span></a>
-      <div class="sidebar-caption">OWNER WORKSPACE</div>
-      <nav class="dashboard-nav" id="dashboard-nav" aria-label="Management dashboard"></nav>
-      <a class="sidebar-public-link" href="../../index.html">← Back to storefront</a>
+
+<body class="dashboard-body" data-dashboard-role="admin">
+  <div class="workspace-shell">
+    <aside class="workspace-sidebar" id="workspace-sidebar">
+      <a class="brand workspace-brand" href="../../index.html"><img class="brand-logo"
+          src="../../assets/images/logo.png" alt=""><span>Café<span>Loyalty</span></span></a>
+      <div class="workspace-caption">ADMIN WORKSPACE</div>
+      <nav class="workspace-nav" id="dashboard-nav" aria-label="Admin dashboard navigation"></nav>
+      <a class="workspace-public-link" href="../../index.html">← Back to website</a>
     </aside>
-    <div class="dashboard-main">
-      <header class="dashboard-topbar">
-        <button class="dashboard-menu-toggle" id="dashboard-menu-toggle" type="button" aria-label="Toggle dashboard menu" aria-expanded="false">☰</button>
-        <div><span class="dashboard-date" id="dashboard-date"></span><h1 id="dashboard-heading">Overview</h1></div>
-        <div class="dashboard-user"><span class="user-avatar" id="dashboard-avatar">A</span><span><strong id="dashboard-user-name">Management</strong><small>Management</small></span><button class="button button-outline dashboard-logout" type="button" data-logout>Log out</button></div>
+    <div class="workspace-main">
+      <header class="workspace-topbar">
+        <button class="workspace-menu-toggle" id="dashboard-menu-toggle" type="button"
+          aria-label="Toggle dashboard navigation" aria-expanded="false">☰</button>
+        <div class="workspace-heading"><span data-dashboard-date></span>
+          <h1 id="dashboard-heading">Overview</h1>
+        </div>
+        <div class="workspace-user"><span class="workspace-avatar" id="dashboard-avatar">A</span><span><strong
+              data-dashboard-user>Administrator</strong><small data-dashboard-role-label>Admin</small></span><button
+            class="button button-outline workspace-logout" type="button" data-dashboard-logout>Log out</button></div>
       </header>
-      <main class="dashboard-content" id="dashboard-content"></main>
-      <footer class="dashboard-footer">CaféLoyalty demo workspace <span>Front-end demo · Data saved in this browser</span></footer>
+      <main class="workspace-content" id="dashboard-content"></main>
+      <footer class="workspace-footer">
+        <span>CaféLoyalty admin workspace</span>
+      </footer>
     </div>
   </div>
-  <button class="dashboard-overlay" id="dashboard-overlay" type="button" aria-label="Close dashboard menu"></button>
-  <div class="dashboard-toast" id="dashboard-toast" role="status" aria-live="polite"></div>
-  <script src="../../js/products.js"></script>
-  <script src="../../js/points.js"></script>
-  <script src="../../js/auth.js"></script>
-  <script src="../../dashboards/dashboard.js"></script>
+  <button class="workspace-overlay" id="dashboard-overlay" type="button"
+    aria-label="Close dashboard navigation"></button>
+  <div class="toast-region" role="status" aria-live="polite"></div>
 </body>
+
 </html>
