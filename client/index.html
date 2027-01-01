@@ -14,6 +14,8 @@
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="css/app.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 
@@ -253,6 +255,30 @@
           </dl><a class="text-link" href="#history">View points history <span aria-hidden="true">→</span></a>
         </article>
       </section>
+      <section class="table-card section-block">
+        <div class="table-heading">
+          <div>
+            <h2>Your reward redemptions</h2>
+            <p>View or download the QR code for each reward you have claimed.</p>
+          </div>
+          <button class="button button-outline" type="button" data-download-all-redemption-qrs hidden>Download all QR codes</button>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Reward</th>
+                <th>Points</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>QR code</th>
+              </tr>
+            </thead>
+            <tbody data-redemption-history-rows></tbody>
+          </table>
+          <div class="empty-state" data-redemption-history-empty>No rewards have been redeemed yet.</div>
+        </div>
+      </section>
     </section>
 
     <section class="view" data-view="points" hidden>
@@ -329,6 +355,29 @@
           <div class="empty-state" data-history-empty>No points activity yet. Your history will appear here.</div>
         </div>
       </section>
+      <section class="table-card section-block">
+        <div class="table-heading">
+          <div>
+            <h2>Reward redemptions</h2>
+            <p>View the QR code for each reward you have claimed.</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Reward</th>
+                <th>Points</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>QR code</th>
+              </tr>
+            </thead>
+            <tbody data-redemption-history-rows></tbody>
+          </table>
+          <div class="empty-state" data-redemption-history-empty>No rewards have been redeemed yet.</div>
+        </div>
+      </section>
     </section>
 
     <section class="view" data-view="rewards" hidden>
@@ -336,6 +385,14 @@
         <h1>My Rewards</h1>
         <p>Browse real café favorites and redeem your points for a treat.</p>
       </div>
+      <section class="reward-balance" aria-label="Your rewards points balance">
+        <div>
+          <span class="eyebrow">Points available</span>
+          <div class="reward-balance-value" aria-live="polite"><strong data-rewards-balance>—</strong><span>points</span></div>
+          <p data-rewards-balance-message>Sign in to see your balance and check which rewards you can redeem.</p>
+        </div>
+        <a class="button button-outline" href="#login" data-rewards-sign-in>Log in to view points</a>
+      </section>
       <div data-rewards-content>
         <div data-reward-grid class="reward-catalog"></div>
         <p class="reward-disclaimer">Points are deducted when your redemption is saved to your account.</p>
