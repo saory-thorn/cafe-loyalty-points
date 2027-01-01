@@ -12,6 +12,8 @@
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="../css/app.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
 
 <body data-page="rewards">
@@ -27,6 +29,14 @@
       <h1>My Rewards</h1>
       <p>Browse real café favorites and redeem your points for a treat.</p>
     </div>
+    <section class="reward-balance" aria-label="Your rewards points balance">
+      <div>
+        <span class="eyebrow">Points available</span>
+        <div class="reward-balance-value" aria-live="polite"><strong data-rewards-balance>—</strong><span>points</span></div>
+        <p data-rewards-balance-message>Sign in to see your balance and check which rewards you can redeem.</p>
+      </div>
+      <a class="button button-outline" href="../index.html#login" data-rewards-sign-in>Log in to view points</a>
+    </section>
     <div data-rewards-content><div data-reward-grid class="reward-catalog"></div><p class="reward-disclaimer">Points are deducted when your redemption is saved to your account.</p></div>
   </main>
   <dialog class="redemption-dialog" data-redemption-dialog aria-label="Reward redemption">
