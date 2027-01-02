@@ -4,93 +4,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F8F3E9">
-  <meta name="description" content="Redeem your CaféLoyalty points for coffee, bakery, cake, and other member rewards.">
+  <title>My Rewards — CaféLoyalty</title>
   <link rel="icon" type="image/png" href="../assets/images/logo.png">
-  <title>Your Coffee Rewards — CaféLoyalty</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display:wght@600;700&family=Spline+Sans+Mono:wght@500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
     rel="stylesheet">
-
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/responsive.css">
-
   <link rel="stylesheet" href="../css/app.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
-
 </head>
 
-<body>
+<body data-page="rewards">
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="../index.html"><img src="../assets/images/logo.png"
-          alt="CaféLoyalty coffee cup badge logo"><span>Café<span>Loyalty</span></span></a>
-      <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation"><a href="../index.html">Home</a><a
-          href="menu.html">Menu</a><a href="order.html">Order</a><a href="check-points.html">Check Points</a><a
-          class="is-current" href="rewards.html" aria-current="page">Rewards</a><a href="about.html">About</a></nav>
-      <div class="header-actions"><a class="cart-link" href="order.html" aria-label="View shopping cart"><svg
-            viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2Zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-0.9-2-2-2ZM7.17 14h9.44c.75 0 1.41-.42 1.75-1.06L22 5H5.21L4.27 3H1v2h2l3.6 7.59-1.35 2.45C4.52 16.37 5.48 18 7 18h12v-2H7l1.1-2Z" />
-          </svg><span class="cart-count" data-cart-count hidden>0</span></a><a
-          class="button button-secondary header-login" href="login.html">Login</a><a
-          class="button button-primary header-signup" href="signup.html">Sign Up</a><button class="mobile-toggle"
-          type="button" aria-label="Toggle navigation" aria-expanded="false"
-          aria-controls="primary-navigation"><span></span><span></span><span></span></button></div>
+      <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/images/logo.png"
+          alt=""><span>Café<span>Loyalty</span></span></a>
+      <nav class="primary-nav" aria-label="Main navigation"><a href="../index.html" data-nav="home">Home</a><a
+          href="check-points.html" data-nav="points">My Points</a><a href="rewards.html" data-nav="rewards"
+          aria-current="page">My Rewards</a><a href="about.html" data-nav="about">About</a></nav>
+      <div class="header-actions"><a class="button button-quiet" href="../index.html#login" data-guest-action>Log
+          in</a><a class="button button-primary" href="../index.html#signup" data-guest-action>Sign up</a>
+        <details class="account-menu" data-account-menu hidden>
+          <summary aria-label="Open your account menu"><span class="avatar avatar-small" data-avatar></span><span
+              class="account-name" data-account-name></span><span class="dropdown-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="account-dropdown">
+            <div class="dropdown-identity"><strong data-dropdown-name></strong><span data-dropdown-email></span></div><a
+              href="../index.html#profile">Profile</a><a href="check-points.html">My Points</a><a
+              href="../index.html#history">Points History</a><a href="rewards.html">My Rewards</a><button type="button"
+              data-logout>Log out</button>
+          </div>
+        </details><button class="mobile-toggle" type="button" aria-label="Toggle navigation"
+          aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
     </div>
   </header>
-
-  <main class="container page-main rewards-page">
-    <section class="page-intro centered"><span class="eyebrow">Redeem your points</span>
-      <h1>Your Coffee Rewards</h1>
-      <p>Every coffee or cake earns 10 points and every bakery item earns 5 points. Choose a little treat whenever
-        you're ready.</p>
-    </section>
-    <section class="rewards-member-card">
-      <div class="member-profile"><img src="../assets/images/stitch-rewards/image_1.png" alt="">
-        <div><span class="eyebrow">Your points balance</span>
-          <h2 id="rewards-member-name">Maya Lin</h2>
-        </div>
-      </div>
-      <div class="reward-balance"><strong id="rewards-balance">140</strong><span>pts</span></div>
-      <a class="button button-light" href="check-points.html">View History</a>
-      <div class="reward-overview-progress">
-        <div class="progress-label"><span id="rewards-progress-text">Next Free Coffee: 140 / 200 pts</span><span>60 pts
-            needed</span></div>
-        <div class="progress-track"><span id="rewards-progress-bar"></span></div>
-      </div>
-    </section>
-    <section class="redemption-notice" id="redemption-notice" hidden><span class="confirmation-icon"
-        aria-hidden="true">✓</span>
-      <div><strong>Reward redeemed!</strong>
-        <p id="redemption-message">Your reward is ready to enjoy.</p><span id="redemption-code"
-          class="redemption-code"></span>
-      </div>
-    </section>
-    <section class="reward-section">
-      <div class="section-heading">
-        <div><span class="eyebrow">Free item rewards</span>
-          <h2>A little something on us</h2>
-          <p>Redeem points for a free bakery pastry, handcrafted coffee, or artisan cake slice.</p>
-        </div><span class="reward-costs">100 · 200 · 250 pts</span>
-      </div>
-      <div class="reward-grid" id="reward-cards"></div>
-    </section>
-    <section class="reward-section quick-perks-section">
-      <div class="section-heading">
-        <div><span class="eyebrow">Quick perks & discounts</span>
-          <h2>Small treats, sooner</h2>
-          <p>Save on drink upgrades, daily orders, and whole-bean coffee bags.</p>
-        </div><span class="reward-costs">Starting at 40 pts</span>
-      </div>
-      <div class="reward-grid" id="quick-reward-cards"></div>
-    </section>
-    <section class="reward-rule-note"><strong>Points never expire.</strong><span>Earn 10 pts per coffee or cake, and 5
-        pts per bakery item.</span><a href="menu.html">Explore the menu →</a></section>
-
   <main class="container app-main">
     <div class="page-heading compact-heading"><span class="eyebrow">Made for our members</span>
       <h1>My Rewards</h1>
@@ -99,62 +49,70 @@
     <section class="reward-balance" aria-label="Your rewards points balance">
       <div>
         <span class="eyebrow">Points available</span>
-        <div class="reward-balance-value" aria-live="polite"><strong data-rewards-balance>—</strong><span>points</span></div>
+        <div class="reward-balance-value" aria-live="polite"><strong data-rewards-balance>—</strong><span>points</span>
+        </div>
         <p data-rewards-balance-message>Sign in to see your balance and check which rewards you can redeem.</p>
       </div>
       <a class="button button-outline" href="../index.html#login" data-rewards-sign-in>Log in to view points</a>
     </section>
-    <div data-rewards-content><div data-reward-grid class="reward-catalog"></div><p class="reward-disclaimer">Points are deducted when your redemption is saved to your account.</p></div>
-
+    <div data-rewards-content>
+      <div data-reward-grid class="reward-catalog"></div>
+      <p class="reward-disclaimer">Points are deducted when your redemption is saved to your account.</p>
+    </div>
   </main>
+  <dialog class="redemption-dialog" data-redemption-dialog aria-label="Reward redemption">
+    <div data-redemption-success></div>
+  </dialog>
   <footer class="site-footer">
     <div class="container footer-main">
-      <div class="footer-brand"><a class="brand brand-footer" href="../index.html"><img src="../assets/images/logo.png"
-            alt=""><span>Café<span>Loyalty</span></span></a>
-        <h2>Your Coffee, Your Rewards.</h2>
-        <p>Modern specialty coffee crafted daily, paired with a simple rewards program that gives back on every cup.</p>
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="../index.html" aria-label="CaféLoyalty home"><img class="brand-logo"
+            src="../assets/images/logo.png" alt=""><span>Café<span>Loyalty</span></span></a>
+        <h2>Your membership, made simple.</h2>
+        <p>A clear and thoughtful way to manage customer points, follow progress, and enjoy member benefits.</p>
       </div>
-      <div>
+      <div class="footer-links">
         <h3>Explore</h3>
         <ul>
           <li><a href="../index.html">Home</a></li>
-          <li><a href="menu.html">Coffee Menu</a></li>
-          <li><a href="order.html">Order Coffee</a></li>
-          <li><a href="check-points.html">Check Points</a></li>
-          <li><a href="rewards.html">Rewards</a></li>
-          <li><a href="about.html">About Us</a></li>
+
+          <li><a href="check-points.html">My Points</a></li>
+          <li><a href="rewards.html" aria-current="page">My Rewards</a></li>
+          <li><a href="about.html">About</a></li>
         </ul>
       </div>
-      <div class="footer-contact">
-        <h3>Visit & Contact</h3>
-        <p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 22s7-7.1 7-13A7 7 0 1 0 5 9c0 5.9 7 13 7 13Z" />
-            <circle cx="12" cy="9" r="2.5" />
-          </svg><span>371 street, Sen Sok, Phnom Penh</span></p>
-        <p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.8-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.1 21 3 13.9 3 5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-2.2.9Z" />
-          </svg><a href="tel:+885716357824">(+885) 716-357-824</a></p>
-        <p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="2" />
-            <path d="m4 7 8 6 8-6" />
-          </svg><a href="mailto:loyalty@cafeloyalty.com">loyalty@cafeloyalty.com</a></p>
-        <p class="contact-item"><svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 7v5l3.5 2" />
-          </svg><span>Daily 6:30 AM - 7:00 PM</span></p>
+      <div class="footer-links footer-contact">
+        <h3>Contact us</h3>
+        <ul class="footer-socials">
+          <li><a href="https://www.facebook.com/sokry.ren.2025/" target="_blank" rel="noopener noreferrer"
+              aria-label="Visit CaféLoyalty on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4Z" />
+              </svg><span>Facebook</span></a></li>
+          <li><a href="https://t.me/Rsokry" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path
+                  d="m21.7 4.4-3.2 15c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 12.9 1 11.4c-1.1-.3-1.1-1 .2-1.5L20.2 2.6c.9-.3 1.7.2 1.5 1.8Z" />
+              </svg><span>Telegram</span></a></li>
+          <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path
+                  d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+              </svg><span>YouTube</span></a></li>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"
+                aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle class="instagram-dot" cx="17.5" cy="6.8" r="1" />
+              </svg><span>Instagram</span></a></li>
+        </ul>
       </div>
     </div>
-    <div class="container footer-bottom"><span>© 2026 CaféLoyalty. All rights reserved.</span><span><a
-          href="about.html">Privacy Policy</a><a href="about.html">Terms of Service</a></span></div>
+    <div class="container footer-bottom"><span>© <span data-year></span> CaféLoyalty. All rights reserved.</span><a
+        href="about.html">Our mission and benefits</a></div>
   </footer>
-  <script src="../js/products.js"></script>
-  <script src="../js/points.js"></script>
-  <script src="../js/cart.js"></script>
-  <script src="../js/api.js"></script>
-  <script src="../js/main.js"></script>
-  <script src="../js/rewards.js"></script>
-  <script>window.CAFE_API_BASE_URL = window.location.origin;</script>
+  <div class="toast-region" role="status" aria-live="polite"></div>
+  <script src="../js/app.js" defer></script>
 </body>
 
 </html>
