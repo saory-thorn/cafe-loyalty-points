@@ -1,6 +1,5 @@
 const fs = require("fs");
 const path = require("path");
-const vm = require("vm");
 const express = require("express");
 const session = require("express-session");
 const bcrypt = require("bcryptjs");
@@ -43,12 +42,8 @@ async function setup() {
     CREATE TABLE IF NOT EXISTS products (position SERIAL, id TEXT PRIMARY KEY, data JSONB);
   `);
   await db.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS points INTEGER NOT NULL DEFAULT 0");
-  const source = fs.readFileSync(path.join(__dirname, "../client/js/products.js"), "utf8");
-  const list = vm.runInNewContext(source.match(/const products = (\[[\s\S]*?\]);/)[1]);
-  for (const p of list) {
-    await db.query("INSERT INTO products (id, data) VALUES ($1,$2) ON CONFLICT (id) DO NOTHING",
-      [p.id, JSON.stringify({ ...p, available: true })]);
-  }
+  const { rowCount } = await db.query("SELECT 1 FROM products LIMIT 1");
+  if (!rowCount) await db.query(fs.readFileSync(path.join(__dirname, "seed.sql"), "utf8"));
   const { ADMIN_PASSWORD, STAFF_PASSWORD } = process.env;
   if (ADMIN_PASSWORD) await addUser("Admin", "0000000001", "admin@loyalcafe.com", ADMIN_PASSWORD, "management");
   if (STAFF_PASSWORD) await addUser("Staff", "0000000002", "staff@loyalcafe.com", STAFF_PASSWORD, "staff");
